@@ -29,11 +29,13 @@ return new class extends Migration {
                 ->default(SourceType::WEB->value)
                 ->index();
 
-            $table->foreignId('created_from_message_id')
-                ->nullable()
-                ->constrained('messages')
-                ->nullOnDelete()
-                ->index();
+            $table->unsignedBigInteger('created_from_message_id')->nullable()->index();
+
+            $table->foreign('created_from_message_id', 'fk_tasks_created_from_message')
+                ->references('id')
+                ->on('messages')
+                ->nullOnDelete();
+
 
             $table->timestamp('started_at')->nullable();
             $table->timestamp('completed_at')->nullable();

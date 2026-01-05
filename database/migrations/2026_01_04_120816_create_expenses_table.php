@@ -25,11 +25,12 @@ return new class extends Migration {
 
             $table->string('source')->default(SourceType::WEB->value)->index();
 
-            $table->foreignId('created_from_message_id')
-                ->nullable()
-                ->constrained('messages')
-                ->nullOnDelete()
-                ->index();
+            $table->unsignedBigInteger('created_from_message_id')->nullable()->index();
+
+            $table->foreign('created_from_message_id', 'fk_expenses_created_from_message')
+                ->references('id')
+                ->on('messages')
+                ->nullOnDelete();
 
             $table->timestamps();
 
